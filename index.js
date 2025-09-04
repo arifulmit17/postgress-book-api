@@ -21,3 +21,21 @@ app.get("/books/:id",async (req,res)=>{
         res.json({error: error.message})
     }
 })
+
+app.post("/books",async (req,res)=>{
+    try {
+        const {name,desc}=req.body
+        res.json({message: `${name} was created ${desc}`})
+    } catch (error) {
+        res.json({error: error.message})
+    }
+})
+
+app.delete("/books/:id",async (req,res)=>{
+    try {
+        const {id}=req.params
+        res.status(200).json({message: `${id} Book is deleted`})
+    } catch (error) {
+        res.json({error: error.message})
+    }
+})
